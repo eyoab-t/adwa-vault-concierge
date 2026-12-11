@@ -1,0 +1,14 @@
+services:
+  vault-concierge:
+    build: .
+    image: black-october/vault-concierge:1.0.0
+    ports:
+      - "8087:8087"
+    environment:
+      # Local end-to-end test value. The Adwa platform overrides FLAG with the
+      # per-player HMAC flag at runtime.
+      - FLAG=AdwaCTF{local_test_flag}
+    networks: [chall]
+networks:
+  chall:
+    driver: bridge
